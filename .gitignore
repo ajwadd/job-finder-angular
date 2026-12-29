@@ -1,23 +1,42 @@
-﻿# Secrets & local environment files (NEVER commit)
-.env
-.env.*
-!.env.example
-*.key
-*.pem
-*.p12
-*.jks
-application-local.properties
-application-local.yml
-application-secret.properties
-application-secret.yml
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Build, dependencies & IDE
-target/
-build/
-dist/
-node_modules/
-.angular/
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
 .idea/
-*.iml
-.vscode/
-*.log
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# System files
+.DS_Store
+Thumbs.db

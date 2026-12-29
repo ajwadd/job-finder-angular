@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "firstName": "ddd",
+      "lastName": "ddd",
+      "email": "dd@gmail.com",
+      "password": "dddddd",
+      "id": 1
+    },
+    {
+      "firstName": "ddd",
+      "lastName": "ddd",
+      "email": "ddd@gmail.com",
+      "password": "dddddddd",
+      "id": 2
+    }
+  ],
+  "favoritesOffers": [],
+  "applications": [
+    {
+      "userId": 2,
+      "offerId": "2088635",
+      "apiSource": "remotive",
+      "title": "Order Management and Operation Manager",
+      "company": "Exaware",
+      "location": "USA",
+      "url": "https://remotive.com/remote-jobs/project-management/order-management-and-operation-manager-2088635",
+      "status": "accepte",
+      "notes": "",
+      "dateAdded": "2026-02-22T01:15:29.166Z",
+      "id": 1
+    }
+  ]
+}
