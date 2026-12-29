@@ -1,0 +1,23 @@
+﻿# Secrets & local environment files (NEVER commit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.jks
+application-local.properties
+application-local.yml
+application-secret.properties
+application-secret.yml
+
+# Build, dependencies & IDE
+target/
+build/
+dist/
+node_modules/
+.angular/
+.idea/
+*.iml
+.vscode/
+*.log
