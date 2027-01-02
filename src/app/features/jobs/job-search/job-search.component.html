@@ -1,0 +1,76 @@
+<!-- Hero Section -->
+<div class="text-center mb-10">
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-3">
+        Trouvez votre <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">emploi
+            idéal</span>
+    </h1>
+    <p class="text-slate-400 text-lg max-w-xl mx-auto">
+        Recherchez parmi des milliers d'offres remote à travers le monde
+    </p>
+</div>
+
+<!-- Search Form -->
+<div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 mb-8 backdrop-blur-sm">
+    <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+            <!-- Keyword -->
+            <div class="lg:col-span-2">
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">
+                    🔍 Titre du poste (optionnel)
+                </label>
+                <input type="text" formControlName="keyword" placeholder="Ex: Angular, Python, DevOps..."
+                    class="input-field">
+            </div>
+            <!-- Location -->
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">
+                    🌍 Pays / Région (optionnel)
+                </label>
+                <input type="text" formControlName="location" placeholder="Ex: France, Europe, USA..."
+                    class="input-field">
+            </div>
+            <!-- Submit -->
+            <div>
+                <button type="submit" [disabled]="loading" class="btn-primary w-full py-2.5">
+                    <span *ngIf="!loading">Rechercher</span>
+                    <span *ngIf="loading" class="flex items-center justify-center gap-2">
+                        <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                        </svg>
+                        Recherche...
+                    </span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Results Count -->
+<div *ngIf="hasSearched && !loading" class="flex items-center justify-between mb-5">
+    <p class="text-slate-400 text-sm">
+        <span class="text-white font-semibold">{{ totalResults }}</span> offres
+        <span *ngIf="lastKeyword"> pour "<span class="text-blue-400">{{ lastKeyword }}</span>"</span>
+        <span *ngIf="lastLocation"> · <span class="text-blue-400">{{ lastLocation }}</span></span>
+    </p>
+    <span class="text-slate-500 text-xs bg-slate-800 border border-slate-700 px-2 py-1 rounded-full">
+        🌐 Remote / Télétravail
+    </span>
+</div>
+
+<!-- Error Message -->
+<div *ngIf="errorMsg" class="bg-red-500/10 border border-red-500/30 rounded-xl p-4 mb-6 text-red-400">
+    <strong>Erreur :</strong> {{ errorMsg }}
+</div>
+
+<!-- Loading Indicator -->
+<app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+<!-- Job Results -->
+<app-job-list *ngIf="!loading && hasSearched" [jobs]="jobs"></app-job-list>
+
+<!-- Pagination -->
+<app-pagination *ngIf="!loading && hasSearched && totalResults > itemsPerPage" [currentPage]="currentPage"
+    [totalItems]="totalResults" [itemsPerPage]="itemsPerPage" (pageChange)="onPageChange($event)">
+</app-pagination>

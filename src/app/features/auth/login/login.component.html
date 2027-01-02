@@ -1,0 +1,66 @@
+<div class="min-h-[80vh] flex items-center justify-center">
+    <div class="w-full max-w-md">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-600/20 rounded-full mb-4">
+                <svg class="w-8 h-8 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                        clip-rule="evenodd" />
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-white">Connexion</h1>
+            <p class="text-slate-400 mt-2">Bienvenue sur JobFinder</p>
+        </div>
+
+        <!-- Card -->
+        <div class="card shadow-2xl">
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
+                    <input type="email" formControlName="email" placeholder="votre@email.com"
+                        [class]="'input-field ' + (f['email'].invalid && f['email'].touched ? 'input-error' : '')">
+                    <p class="error-msg" *ngIf="f['email'].invalid && f['email'].touched">
+                        <ng-container *ngIf="f['email'].errors?.['required']">L'email est requis.</ng-container>
+                        <ng-container *ngIf="f['email'].errors?.['email']">Format d'email invalide.</ng-container>
+                    </p>
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1.5">Mot de passe</label>
+                    <input type="password" formControlName="password" placeholder="••••••••"
+                        [class]="'input-field ' + (f['password'].invalid && f['password'].touched ? 'input-error' : '')">
+                    <p class="error-msg" *ngIf="f['password'].invalid && f['password'].touched">
+                        Le mot de passe est requis.
+                    </p>
+                </div>
+
+                <!-- Error message -->
+                <div *ngIf="errorMsg"
+                    class="bg-red-500/10 border border-red-500/30 rounded-lg p-3 text-red-400 text-sm">
+                    {{ errorMsg }}
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" [disabled]="loginForm.invalid || loading"
+                    class="btn-primary w-full py-3 text-base">
+                    <span *ngIf="!loading">Se connecter</span>
+                    <span *ngIf="loading" class="flex items-center justify-center gap-2">
+                        <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                        </svg>
+                        Connexion...
+                    </span>
+                </button>
+            </form>
+
+            <p class="text-center text-slate-400 text-sm mt-5">
+                Pas encore de compte ?
+                <a routerLink="/auth/register" class="text-blue-400 hover:text-blue-300 font-medium ml-1">S'inscrire</a>
+            </p>
+        </div>
+    </div>
+</div>

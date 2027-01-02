@@ -1,0 +1,24 @@
+<div class="card flex flex-col h-full">
+    <div class="flex items-start justify-between mb-3">
+        <div class="flex-1 min-w-0">
+            <h3 class="text-white font-semibold truncate">{{ favorite.title }}</h3>
+            <p class="text-blue-400 text-sm mt-0.5">{{ favorite.company }}</p>
+            <p class="text-slate-500 text-xs mt-1">📍 {{ favorite.location }}</p>
+        </div>
+        <span class="text-yellow-400 text-lg ml-2 flex-shrink-0">⭐</span>
+    </div>
+
+    <p class="text-slate-500 text-xs mb-4">
+        Ajouté le {{ formatDate(favorite.datePosted) }}
+    </p>
+
+    <div class="flex gap-2 mt-auto pt-3 border-t border-slate-700/50">
+        <a [href]="favorite.url" target="_blank" rel="noopener" class="btn-primary text-sm flex-1 text-center">
+            Voir l'offre ↗
+        </a>
+        <button (click)="onRemove()" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30
+                   px-3 py-2 rounded-lg transition-all duration-200 text-sm">
+            Retirer
+        </button>
+    </div>
+</div>
