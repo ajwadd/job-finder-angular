@@ -1,0 +1,45 @@
+<div>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+        <h1 class="page-title">📋 Mes Candidatures</h1>
+        <div class="flex items-center gap-2">
+            <span
+                class="bg-blue-600/20 text-blue-400 border border-blue-500/30 rounded-full px-3 py-1 text-sm font-semibold">
+                {{ applications.length }} candidature(s)
+            </span>
+        </div>
+    </div>
+    <p class="page-subtitle">Suivez l'état de toutes vos candidatures</p>
+
+    <!-- Filter Tabs -->
+    <div class="flex gap-2 mb-6 flex-wrap">
+        <button *ngFor="let f of filters" (click)="activeFilter = f.value"
+            [class]="activeFilter === f.value
+              ? 'px-4 py-2 bg-blue-600 text-white rounded-full text-sm font-semibold'
+              : 'px-4 py-2 bg-slate-800 text-slate-400 hover:text-white rounded-full text-sm hover:bg-slate-700 transition-all'">
+            {{ f.label }} ({{ getCount(f.value) }})
+        </button>
+    </div>
+
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+    <ng-container *ngIf="!loading">
+        <div *ngIf="filteredApplications.length > 0; else emptyState"
+            class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <app-application-card *ngFor="let app of filteredApplications" [application]="app"
+                (statusChange)="onStatusChange($event)" (notesChange)="onNotesChange($event)"
+                (delete)="onDelete($event)">
+            </app-application-card>
+        </div>
+
+        <ng-template #emptyState>
+            <div class="text-center py-20">
+                <div class="text-7xl mb-6">📋</div>
+                <h2 class="text-white text-2xl font-semibold mb-3">Aucune candidature</h2>
+                <p class="text-slate-400 max-w-md mx-auto">
+                    Cliquez sur "Suivre cette candidature" dans la liste des offres pour commencer le suivi.
+                </p>
+                <a href="/jobs" class="btn-primary inline-block mt-6">Rechercher des offres</a>
+            </div>
+        </ng-template>
+    </ng-container>
+</div>

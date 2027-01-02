@@ -1,0 +1,78 @@
+<nav class="bg-slate-900/95 backdrop-blur-sm border-b border-slate-700/50 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <!-- Logo -->
+            <a routerLink="/jobs" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center
+                    group-hover:bg-blue-500 transition-colors">
+                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" />
+                        <path
+                            d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z" />
+                    </svg>
+                </div>
+                <span class="text-white font-bold text-lg">Job<span class="text-blue-400">Finder</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-1">
+                <a routerLink="/jobs" routerLinkActive="!text-white !bg-slate-700"
+                    class="text-slate-400 hover:text-white hover:bg-slate-700/50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
+                    🔍 Rechercher
+                </a>
+                <ng-container *ngIf="currentUser">
+                    <a routerLink="/favorites" routerLinkActive="!text-white !bg-slate-700"
+                        class="text-slate-400 hover:text-white hover:bg-slate-700/50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
+                        ⭐ Favoris
+                    </a>
+                    <a routerLink="/applications" routerLinkActive="!text-white !bg-slate-700"
+                        class="text-slate-400 hover:text-white hover:bg-slate-700/50 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200">
+                        📋 Candidatures
+                    </a>
+                </ng-container>
+            </div>
+
+            <!-- Auth Section -->
+            <div class="flex items-center gap-3">
+                <ng-container *ngIf="currentUser; else guestLinks">
+                    <a routerLink="/auth/profile" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                        <div
+                            class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                            {{ currentUser.firstName[0] }}{{ currentUser.lastName[0] }}
+                        </div>
+                        <span class="hidden sm:block text-sm text-slate-300 font-medium">
+                            {{ currentUser.firstName }}
+                        </span>
+                    </a>
+                    <button (click)="logout()"
+                        class="text-slate-400 hover:text-red-400 text-sm transition-colors duration-200 px-3 py-2">
+                        Déconnecter
+                    </button>
+                </ng-container>
+                <ng-template #guestLinks>
+                    <a routerLink="/auth/login" class="btn-ghost text-sm">Se connecter</a>
+                    <a routerLink="/auth/register" class="btn-primary text-sm">S'inscrire</a>
+                </ng-template>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Links -->
+        <div class="md:hidden flex items-center gap-2 pb-3 overflow-x-auto">
+            <a routerLink="/jobs" routerLinkActive="!text-blue-400"
+                class="text-slate-400 text-sm whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition-all">
+                🔍 Rechercher
+            </a>
+            <ng-container *ngIf="currentUser">
+                <a routerLink="/favorites" routerLinkActive="!text-blue-400"
+                    class="text-slate-400 text-sm whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition-all">
+                    ⭐ Favoris
+                </a>
+                <a routerLink="/applications" routerLinkActive="!text-blue-400"
+                    class="text-slate-400 text-sm whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 transition-all">
+                    📋 Candidatures
+                </a>
+            </ng-container>
+        </div>
+    </div>
+</nav>

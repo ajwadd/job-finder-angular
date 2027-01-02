@@ -1,0 +1,54 @@
+<div class="card border-l-4" [class.border-yellow-500]="application.status === 'en_attente'"
+    [class.border-green-500]="application.status === 'accepte'"
+    [class.border-red-500]="application.status === 'refuse'">
+    <!-- Header -->
+    <div class="flex items-start justify-between mb-3">
+        <div class="flex-1 min-w-0">
+            <h3 class="text-white font-semibold truncate">{{ application.title }}</h3>
+            <p class="text-blue-400 text-sm">{{ application.company }}</p>
+            <p class="text-slate-500 text-xs mt-0.5">📍 {{ application.location }}</p>
+        </div>
+        <button (click)="onDelete()" class="ml-2 text-slate-500 hover:text-red-400 transition-colors p-1 flex-shrink-0"
+            title="Supprimer">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                    d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
+                    clip-rule="evenodd" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Status Badge + Date -->
+    <div class="flex items-center gap-3 mb-4">
+        <span [class]="statusBadgeClass">{{ statusLabel }}</span>
+        <span class="text-slate-500 text-xs">Ajouté le {{ formatDate(application.dateAdded) }}</span>
+    </div>
+
+    <!-- Status Selector -->
+    <div class="mb-4">
+        <label class="block text-xs font-medium text-slate-400 mb-1.5">Statut de la candidature</label>
+        <select [(ngModel)]="currentStatus" (change)="onStatusChange()" class="w-full bg-slate-700 border border-slate-600 text-white rounded-lg py-2 px-3
+                   text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+            <option value="en_attente">⏳ En attente</option>
+            <option value="accepte">✅ Accepté</option>
+            <option value="refuse">❌ Refusé</option>
+        </select>
+    </div>
+
+    <!-- Notes -->
+    <div class="mb-4">
+        <label class="block text-xs font-medium text-slate-400 mb-1.5">Notes personnelles (optionnel)</label>
+        <textarea [(ngModel)]="currentNotes" rows="2" placeholder="Ajoutez vos notes ici..." class="w-full bg-slate-700/50 border border-slate-600 text-white placeholder-slate-500
+                     rounded-lg py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500
+                     resize-none transition-all"></textarea>
+        <button (click)="onSaveNotes()" class="mt-1.5 text-blue-400 hover:text-blue-300 text-xs transition-colors">
+            Sauvegarder les notes
+        </button>
+    </div>
+
+    <!-- View Offer Link -->
+    <a [href]="application.url" target="_blank" rel="noopener"
+        class="btn-secondary text-sm inline-block w-full text-center">
+        Voir l'offre originale ↗
+    </a>
+</div>
